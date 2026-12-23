@@ -1,0 +1,675 @@
+{
+  "time": "2026-12-23T17:53:34+08:00",
+  "review_sha256": "b33c328d30466c0753bb3db2d4ce37288fc76afb54739d290856fdf6ef11c1d4",
+  "glyph_sha256": "81d7d4c09a44cff3017468a110ba500707d50f95886dc7e64134427bf929de3c",
+  "model_sha256": "fc5129bb6f5cc879b0e4adaa3abda79a19e71aef3efd1b0d6a81fa83ba693154",
+  "selftest": {
+    "info": {
+      "ready": true,
+      "camera": false,
+      "livePreview": false,
+      "cv": "3.4.9",
+      "uid": 1005,
+      "revision": "d04b1cdc9b"
+    },
+    "rows": [
+      {
+        "key": "change",
+        "ms": 145,
+        "passed": true,
+        "outcome": {
+          "expression": "12−7",
+          "result": "5",
+          "approx": "",
+          "mode": "calculate",
+          "answer": "",
+          "correct": null
+        }
+      },
+      {
+        "key": "order",
+        "ms": 181,
+        "passed": true,
+        "outcome": {
+          "expression": "128+36×2",
+          "result": "200",
+          "approx": "",
+          "mode": "calculate",
+          "answer": "",
+          "correct": null
+        }
+      },
+      {
+        "key": "mistake",
+        "ms": 270,
+        "passed": true,
+        "outcome": {
+          "expression": "12×8",
+          "result": "96",
+          "approx": "",
+          "mode": "check",
+          "answer": "86",
+          "correct": false
+        }
+      },
+      {
+        "key": "right",
+        "ms": 162,
+        "passed": true,
+        "outcome": {
+          "expression": "36÷4",
+          "result": "9",
+          "approx": "",
+          "mode": "check",
+          "answer": "9",
+          "correct": true
+        }
+      }
+    ],
+    "passed": true
+  },
+  "pad": [
+    {
+      "device": "UnitV2",
+      "outcome": {
+        "expression": "12−7",
+        "result": "5",
+        "approx": "",
+        "mode": "calculate",
+        "answer": "",
+        "correct": null
+      },
+      "ms": 77
+    },
+    {
+      "device": "UnitV2",
+      "outcome": {
+        "expression": "12+7",
+        "result": "19",
+        "approx": "",
+        "mode": "calculate",
+        "answer": "",
+        "correct": null
+      },
+      "ms": 72
+    }
+  ],
+  "angles": {
+    "total": 27,
+    "passed": 27,
+    "median_ms": 131,
+    "rows": [
+      {
+        "text": "97+79",
+        "narrow": true,
+        "angle": 0,
+        "detected": "97+79",
+        "tilt": 0.8,
+        "ms": 121,
+        "passed": true
+      },
+      {
+        "text": "97+79",
+        "narrow": true,
+        "angle": 5,
+        "detected": "97+79",
+        "tilt": -4.3,
+        "ms": 122,
+        "passed": true
+      },
+      {
+        "text": "97+79",
+        "narrow": true,
+        "angle": -5,
+        "detected": "97+79",
+        "tilt": 5.7,
+        "ms": 122,
+        "passed": true
+      },
+      {
+        "text": "97+79",
+        "narrow": true,
+        "angle": 12,
+        "detected": "97+79",
+        "tilt": -11.3,
+        "ms": 122,
+        "passed": true
+      },
+      {
+        "text": "97+79",
+        "narrow": true,
+        "angle": -12,
+        "detected": "97+79",
+        "tilt": 12.9,
+        "ms": 131,
+        "passed": true
+      },
+      {
+        "text": "97+79",
+        "narrow": true,
+        "angle": 25,
+        "detected": "97+79",
+        "tilt": -24.2,
+        "ms": 138,
+        "passed": true
+      },
+      {
+        "text": "97+79",
+        "narrow": true,
+        "angle": -25,
+        "detected": "97+79",
+        "tilt": 25.7,
+        "ms": 127,
+        "passed": true
+      },
+      {
+        "text": "97+79",
+        "narrow": true,
+        "angle": 33,
+        "detected": "97+79",
+        "tilt": -32.3,
+        "ms": 124,
+        "passed": true
+      },
+      {
+        "text": "97+79",
+        "narrow": true,
+        "angle": -33,
+        "detected": "97+79",
+        "tilt": 33.6,
+        "ms": 126,
+        "passed": true
+      },
+      {
+        "text": "77+99=177",
+        "narrow": true,
+        "angle": 0,
+        "detected": "77+99=177",
+        "tilt": 0.1,
+        "ms": 152,
+        "passed": true
+      },
+      {
+        "text": "77+99=177",
+        "narrow": true,
+        "angle": 5,
+        "detected": "77+99=177",
+        "tilt": -5.0,
+        "ms": 162,
+        "passed": true
+      },
+      {
+        "text": "77+99=177",
+        "narrow": true,
+        "angle": -5,
+        "detected": "77+99=177",
+        "tilt": 5.1,
+        "ms": 165,
+        "passed": true
+      },
+      {
+        "text": "77+99=177",
+        "narrow": true,
+        "angle": 12,
+        "detected": "77+99=177",
+        "tilt": -12.0,
+        "ms": 163,
+        "passed": true
+      },
+      {
+        "text": "77+99=177",
+        "narrow": true,
+        "angle": -12,
+        "detected": "77+99=177",
+        "tilt": 12.1,
+        "ms": 165,
+        "passed": true
+      },
+      {
+        "text": "77+99=177",
+        "narrow": true,
+        "angle": 25,
+        "detected": "77+99=177",
+        "tilt": -24.9,
+        "ms": 164,
+        "passed": true
+      },
+      {
+        "text": "77+99=177",
+        "narrow": true,
+        "angle": -25,
+        "detected": "77+99=177",
+        "tilt": 25.1,
+        "ms": 167,
+        "passed": true
+      },
+      {
+        "text": "77+99=177",
+        "narrow": true,
+        "angle": 33,
+        "detected": "77+99=177",
+        "tilt": -32.9,
+        "ms": 167,
+        "passed": true
+      },
+      {
+        "text": "77+99=177",
+        "narrow": true,
+        "angle": -33,
+        "detected": "77+99=177",
+        "tilt": 33.0,
+        "ms": 168,
+        "passed": true
+      },
+      {
+        "text": "79-97",
+        "narrow": false,
+        "angle": 0,
+        "detected": "79-97",
+        "tilt": 0.7,
+        "ms": 122,
+        "passed": true
+      },
+      {
+        "text": "79-97",
+        "narrow": false,
+        "angle": 5,
+        "detected": "79-97",
+        "tilt": -4.2,
+        "ms": 129,
+        "passed": true
+      },
+      {
+        "text": "79-97",
+        "narrow": false,
+        "angle": -5,
+        "detected": "79-97",
+        "tilt": 5.6,
+        "ms": 128,
+        "passed": true
+      },
+      {
+        "text": "79-97",
+        "narrow": false,
+        "angle": 12,
+        "detected": "79-97",
+        "tilt": -11.3,
+        "ms": 129,
+        "passed": true
+      },
+      {
+        "text": "79-97",
+        "narrow": false,
+        "angle": -12,
+        "detected": "79-97",
+        "tilt": 12.5,
+        "ms": 129,
+        "passed": true
+      },
+      {
+        "text": "79-97",
+        "narrow": false,
+        "angle": 25,
+        "detected": "79-97",
+        "tilt": -24.3,
+        "ms": 135,
+        "passed": true
+      },
+      {
+        "text": "79-97",
+        "narrow": false,
+        "angle": -25,
+        "detected": "79-97",
+        "tilt": 25.3,
+        "ms": 136,
+        "passed": true
+      },
+      {
+        "text": "79-97",
+        "narrow": false,
+        "angle": 33,
+        "detected": "79-97",
+        "tilt": -32.5,
+        "ms": 132,
+        "passed": true
+      },
+      {
+        "text": "79-97",
+        "narrow": false,
+        "angle": -33,
+        "detected": "79-97",
+        "tilt": 33.3,
+        "ms": 131,
+        "passed": true
+      }
+    ]
+  },
+  "problems": {
+    "total": 22,
+    "passed": 22,
+    "rows": [
+      {
+        "scene": "four",
+        "angle": 0,
+        "expected": [
+          "23*19",
+          "72/8=9",
+          "49-35",
+          "7+9=17"
+        ],
+        "read": [
+          "23*19",
+          "72/8=9",
+          "49-35",
+          "7+9=17"
+        ],
+        "provisional": 0,
+        "ms": 329,
+        "passed": true
+      },
+      {
+        "scene": "tilted",
+        "angle": -10,
+        "expected": [
+          "23*19",
+          "72/8=9",
+          "49-35",
+          "7+9=17"
+        ],
+        "read": [
+          "23*19",
+          "72/8=9",
+          "49-35",
+          "7+9=17"
+        ],
+        "provisional": 0,
+        "ms": 364,
+        "passed": true
+      },
+      {
+        "scene": "rows",
+        "angle": 9,
+        "expected": [
+          "12+7",
+          "97-79",
+          "12*8=86"
+        ],
+        "read": [
+          "12+7",
+          "97-79",
+          "12*8=86"
+        ],
+        "provisional": 0,
+        "ms": 270,
+        "passed": true
+      },
+      {
+        "scene": "side",
+        "angle": 5,
+        "expected": [
+          "99+77",
+          "42-9"
+        ],
+        "read": [
+          "99+77",
+          "42-9"
+        ],
+        "provisional": 0,
+        "ms": 199,
+        "passed": true
+      },
+      {
+        "scene": "identical",
+        "angle": 0,
+        "expected": [
+          "9+9",
+          "9+9"
+        ],
+        "read": [
+          "9+9",
+          "9+9"
+        ],
+        "provisional": 0,
+        "ms": 171,
+        "passed": true
+      },
+      {
+        "scene": "six",
+        "angle": -5,
+        "expected": [
+          "1+1",
+          "2+2",
+          "3+3",
+          "4*4",
+          "5+5",
+          "6+6"
+        ],
+        "read": [
+          "1+1",
+          "2+2",
+          "3+3",
+          "4*4",
+          "5+5",
+          "6+6"
+        ],
+        "provisional": 0,
+        "ms": 349,
+        "passed": true
+      },
+      {
+        "scene": "compact_aligned",
+        "angle": 0,
+        "expected": [
+          "9+7",
+          "12-3"
+        ],
+        "read": [
+          "9+7",
+          "12-3"
+        ],
+        "provisional": 0,
+        "ms": 164,
+        "passed": true
+      },
+      {
+        "scene": "compact_uneven",
+        "angle": 6,
+        "expected": [
+          "7+9=16",
+          "8*2"
+        ],
+        "read": [
+          "7+9=16",
+          "8*2"
+        ],
+        "provisional": 0,
+        "ms": 220,
+        "passed": true
+      },
+      {
+        "scene": "compact_long_tail",
+        "angle": 12,
+        "expected": [
+          "23*19",
+          "7+9"
+        ],
+        "read": [
+          "23*19",
+          "7+9"
+        ],
+        "provisional": 0,
+        "ms": 198,
+        "passed": true
+      },
+      {
+        "scene": "single_control",
+        "angle": 0,
+        "expected": [
+          "9+712-3"
+        ],
+        "read": [
+          "9+712-3"
+        ],
+        "provisional": 0,
+        "ms": 163,
+        "passed": true
+      },
+      {
+        "scene": "long_tail",
+        "angle": 0,
+        "expected": [
+          "23*19"
+        ],
+        "read": [
+          "23*19"
+        ],
+        "provisional": 0,
+        "ms": 147,
+        "passed": true
+      },
+      {
+        "scene": "long_tail",
+        "angle": 12,
+        "expected": [
+          "23*19"
+        ],
+        "read": [
+          "23*19"
+        ],
+        "provisional": 0,
+        "ms": 149,
+        "passed": true
+      },
+      {
+        "scene": "long_tail",
+        "angle": -12,
+        "expected": [
+          "23*19"
+        ],
+        "read": [
+          "23*19"
+        ],
+        "provisional": 0,
+        "ms": 149,
+        "passed": true
+      },
+      {
+        "scene": "long_tail",
+        "angle": 0,
+        "expected": [
+          "9*12"
+        ],
+        "read": [
+          "9*12"
+        ],
+        "provisional": 0,
+        "ms": 138,
+        "passed": true
+      },
+      {
+        "scene": "long_tail",
+        "angle": 12,
+        "expected": [
+          "9*12"
+        ],
+        "read": [
+          "9*12"
+        ],
+        "provisional": 0,
+        "ms": 140,
+        "passed": true
+      },
+      {
+        "scene": "long_tail",
+        "angle": -12,
+        "expected": [
+          "9*12"
+        ],
+        "read": [
+          "9*12"
+        ],
+        "provisional": 0,
+        "ms": 139,
+        "passed": true
+      },
+      {
+        "scene": "long_tail",
+        "angle": 0,
+        "expected": [
+          "99-77=22"
+        ],
+        "read": [
+          "99-77=22"
+        ],
+        "provisional": 0,
+        "ms": 164,
+        "passed": true
+      },
+      {
+        "scene": "long_tail",
+        "angle": 12,
+        "expected": [
+          "99-77=22"
+        ],
+        "read": [
+          "99-77=22"
+        ],
+        "provisional": 0,
+        "ms": 184,
+        "passed": true
+      },
+      {
+        "scene": "long_tail",
+        "angle": -12,
+        "expected": [
+          "99-77=22"
+        ],
+        "read": [
+          "99-77=22"
+        ],
+        "provisional": 0,
+        "ms": 184,
+        "passed": true
+      },
+      {
+        "scene": "long_tail",
+        "angle": 0,
+        "expected": [
+          "123-9"
+        ],
+        "read": [
+          "123-9"
+        ],
+        "provisional": 0,
+        "ms": 144,
+        "passed": true
+      },
+      {
+        "scene": "long_tail",
+        "angle": 12,
+        "expected": [
+          "123-9"
+        ],
+        "read": [
+          "123-9"
+        ],
+        "provisional": 0,
+        "ms": 148,
+        "passed": true
+      },
+      {
+        "scene": "long_tail",
+        "angle": -12,
+        "expected": [
+          "123-9"
+        ],
+        "read": [
+          "123-9"
+        ],
+        "provisional": 0,
+        "ms": 148,
+        "passed": true
+      }
+    ]
+  }
+}

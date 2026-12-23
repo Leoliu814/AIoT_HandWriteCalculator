@@ -1,0 +1,128 @@
+{
+  "revision": "233fa4aa15",
+  "note": "On-device OCR enabled. Intervals between Chrome img load events after first four frames. Camera images and recognized text are not recorded.",
+  "camera_images_saved": 0,
+  "frozen_sequence": 27,
+  "resumed_sequence": 291,
+  "v20": {
+    "label": "v20",
+    "shown": 54,
+    "warm_intervals": 50,
+    "warm_seconds": 11.84,
+    "fps": 4.22,
+    "interval_ms": {
+      "p50": 235.7,
+      "p95": 249.1,
+      "maximum": 250.8
+    },
+    "frame_response_ms": {
+      "p50": 187.1,
+      "p95": 196.9,
+      "maximum": 199.5
+    },
+    "first_load_ms": 4154,
+    "open_ms": 1694,
+    "inference_ms": {
+      "p50": 99,
+      "p95": 104,
+      "maximum": 113
+    },
+    "frame_bytes": {
+      "p50": 11143,
+      "p95": 11326,
+      "maximum": 11434
+    },
+    "image_errors": 0,
+    "inference_count": 51,
+    "age_at_board_ms": {},
+    "result_age_ms": {},
+    "unique_capture_ids": null,
+    "measured_at": "2026-12-22T21:04:42+08:00"
+  },
+  "v21dev": {
+    "label": "v21dev",
+    "shown": 179,
+    "warm_intervals": 175,
+    "warm_seconds": 12.02,
+    "fps": 14.56,
+    "interval_ms": {
+      "p50": 68.9,
+      "p95": 75.6,
+      "maximum": 88.0
+    },
+    "frame_response_ms": {
+      "p50": 66.7,
+      "p95": 72.8,
+      "maximum": 83.2
+    },
+    "first_load_ms": 4617,
+    "open_ms": 1975,
+    "inference_ms": {
+      "p50": 85.0,
+      "p95": 92,
+      "maximum": 99
+    },
+    "frame_bytes": {
+      "p50": 54550.0,
+      "p95": 57112,
+      "maximum": 58060
+    },
+    "image_errors": 0,
+    "inference_count": 116,
+    "age_at_board_ms": {
+      "p50": 25.0,
+      "p95": 29,
+      "maximum": 29
+    },
+    "result_age_ms": {
+      "p50": 229.0,
+      "p95": 233,
+      "maximum": 301
+    },
+    "unique_capture_ids": 176,
+    "measured_at": "2026-12-22T21:12:17+08:00"
+  },
+  "v21": {
+    "label": "v21",
+    "shown": 179,
+    "warm_intervals": 175,
+    "warm_seconds": 12.02,
+    "fps": 14.56,
+    "interval_ms": {
+      "p50": 68.6,
+      "p95": 73.2,
+      "maximum": 76.4
+    },
+    "frame_response_ms": {
+      "p50": 67.2,
+      "p95": 70.7,
+      "maximum": 73
+    },
+    "first_load_ms": 4031,
+    "open_ms": 1844,
+    "inference_ms": {
+      "p50": 89.0,
+      "p95": 93,
+      "maximum": 95
+    },
+    "frame_bytes": {
+      "p50": 60698.0,
+      "p95": 62672,
+      "maximum": 63604
+    },
+    "image_errors": 0,
+    "inference_count": 112,
+    "age_at_board_ms": {
+      "p50": 25.0,
+      "p95": 29,
+      "maximum": 29
+    },
+    "result_age_ms": {
+      "p50": 229.0,
+      "p95": 301,
+      "maximum": 301
+    },
+    "unique_capture_ids": 176,
+    "measured_at": "2026-12-22T21:17:51+08:00"
+  }
+}

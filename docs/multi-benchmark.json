@@ -1,0 +1,70 @@
+{
+  "seed": 810439,
+  "count": 400,
+  "metrics": {
+    "rows": {
+      "pages": 80,
+      "count_match": 80,
+      "all_exact": 77,
+      "all_results": 77,
+      "problems": 240,
+      "exact_in_order": 237
+    },
+    "paths": {
+      "pages": 200,
+      "count_match": 200,
+      "all_exact": 200,
+      "all_results": 200,
+      "problems": 680,
+      "exact_in_order": 680
+    },
+    "all": {
+      "pages": 400,
+      "count_match": 400,
+      "all_exact": 379,
+      "all_results": 379,
+      "problems": 1360,
+      "exact_in_order": 1339
+    },
+    "adjacent": {
+      "pages": 80,
+      "count_match": 80,
+      "all_exact": 76,
+      "all_results": 76,
+      "problems": 160,
+      "exact_in_order": 156
+    },
+    "MNIST": {
+      "pages": 200,
+      "count_match": 200,
+      "all_exact": 179,
+      "all_results": 179,
+      "problems": 680,
+      "exact_in_order": 659
+    },
+    "grid": {
+      "pages": 80,
+      "count_match": 80,
+      "all_exact": 76,
+      "all_results": 76,
+      "problems": 320,
+      "exact_in_order": 316
+    },
+    "dense": {
+      "pages": 80,
+      "count_match": 80,
+      "all_exact": 72,
+      "all_results": 72,
+      "problems": 480,
+      "exact_in_order": 472
+    },
+    "different": {
+      "pages": 80,
+      "count_match": 80,
+      "all_exact": 78,
+      "all_results": 78,
+      "problems": 160,
+      "exact_in_order": 158
+    }
+  }
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f5ef"><title>PaperMind · 白纸手写计算器</title>
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19 9a8 8 0 1 0 0 7m-4-7h5V4"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1zM14 6l4 4M13 20h8"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+ <symbol id="i-pic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 17 5-5 4 4 4-5 5 6"/><circle cx="9" cy="8" r="1.5"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6h16M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7"/></symbol>
+ <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12h-2" transform="translate(0 -1)"/></symbol>
+ <symbol id="i-erase" viewBox="0 0 24 24"><path d="m3 14 11-11a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L10 21H8l-5-5a2 2 0 0 1 0-2ZM8 9l8 7m-6 5h11"/></symbol>
+ <symbol id="i-tick" viewBox="0 0 24 24"><path d="M20 11v9H4V4h10M9 10l3 3 9-10"/></symbol>
+ <symbol id="i-equals" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14" stroke-width="2.5"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.1"/></symbol>
+ <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 2 8m7-11v5l3 2"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8zm1 4h4"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/></symbol>
+</svg>
+<header><div class="container bar">
+ <div class="brand"><img src="/logo.svg" alt=""> PaperMind<span>纸上计算器</span></div>
+ <div class="headActions">
+   <button id="route" title="查看 UnitV2"><i></i><span>检查设备</span></button>
+   <button class="icon" id="help" title="使用说明" aria-label="使用说明"><svg><use href="#i-help"/></svg></button>
+ </div>
+</div></header>
+<main class="container">
+ <div class="sourceLine"><nav aria-label="输入方式" id="source">
+  <button data-tab="unit" class="active"><svg><use href="#i-cam"/></svg>UnitV2 相机</button>
+  <button data-tab="pad"><svg><use href="#i-pen"/></svg>手写板</button>
+  <button data-tab="photo"><svg><use href="#i-pic"/></svg>导入照片</button>
+ </nav>
+ <label class="switch" id="boardSwitch" hidden><input id="onBoard" type="checkbox"><i></i>用 UnitV2 识别手写</label></div>
+ <div class="workspace">
+  <section class="surface work">
+   <div id="pad" hidden>
+    <div class="tools">
+      <div class="examples">
+       <button id="exampleMenu" aria-expanded="false"><svg><use href="#i-file"/></svg>载入示例 <svg class="small"><use href="#i-down"/></svg></button>
+       <div id="examples" hidden>
+        <button data-eg="change">添一笔 <b>12 − 7</b></button>
+        <button data-eg="order">混合运算 <b>128 + 36 × 2</b></button>
+        <button data-eg="right">检查对题 <b>36 ÷ 4 = 9</b></button>
+        <button data-eg="mistake">发现错题 <b>12 × 8 = 86</b></button>
+       </div>
+      </div>
+      <div class="end">
+       <button id="undo" title="撤销上一笔"><svg><use href="#i-undo"/></svg>撤销</button>
+       <button id="eraser" aria-pressed="false" title="拖动擦除笔迹"><svg><use href="#i-erase"/></svg>擦除</button>
+       <button id="clear"><svg><use href="#i-trash"/></svg>清空</button>
+      </div>
+    </div>
+    <div class="paper">
+     <div class="label"><strong>自由手写</strong><span>多题分行写，答案可写在等号后</span></div>
+     <canvas id="inkpad" width="1200" height="380" aria-label="自由书写算式"></canvas>
+     <div class="hint"><svg><use href="#i-bulb"/></svg><span id="padHint">给减号添一竖，看看结果会怎么变。</span></div>
+    </div>
+   </div>
+   <div id="capture">
+    <div class="tools"><strong id="captureTitle">UnitV2 相机</strong><div class="end">
+     <button id="rotate" hidden><svg><use href="#i-rotate"/></svg>旋转</button><button id="project" hidden>屏幕试拍</button><button id="selftest">板端自检</button><button id="stop" hidden>停止预览</button>
+     <button id="pause" hidden>定格</button><button id="choose" hidden>更换照片</button>
+    </div></div>
+    <div id="stage">
+      <div id="startCard">
+       <canvas id="paperExample" width="560" height="130" aria-hidden="true"></canvas>
+       <h2 id="stageTitle">用普通白纸，直接写下算式</h2>
+       <p id="stageHint"></p>
+       <button class="primary" id="start">开启相机</button>
+       <button id="tryProject">试拍屏幕上的示例</button>
+       <div id="photoDemos"><button id="imageDemo">单题示例</button><button id="multiDemo">多题示例</button></div>
+      </div>
+      <input id="input" type="file" accept="image/*" hidden>
+      <div id="media" hidden><img id="frame" alt="识别画面"><div id="markers" hidden></div></div>
+    </div>
+    <div class="captureInfo"><span id="cameraHint">把算式放在镜头中央。</span><span class="captureStats"><span id="press"></span><span id="speed" hidden></span></span></div>
+   </div>
+   <div class="runbar">
+     <label id="autobox" class="switch"><input id="auto" type="checkbox" checked><i></i>自动计算</label>
+     <div class="end"><button id="check" class="button"><svg><use href="#i-tick"/></svg>批改</button>
+     <button id="calculate" class="primary"><svg><use href="#i-equals"/></svg>计算</button></div>
+   </div>
+  </section>
+  <aside class="surface answerBox">
+   <div class="display" aria-live="polite">
+    <div class="displayTop"><span id="outTitle">计算结果</span><span id="verdict"></span></div>
+    <div id="formula"></div><div id="value">—</div>
+    <div id="detail"></div>
+   </div>
+   <section id="problems" hidden aria-label="本次识别的多道算式">
+    <div class="problemHead"><strong id="problemTotal"></strong><span>点击切换题目</span></div>
+    <div id="problemList"></div>
+   </section>
+   <div class="readout">
+    <div class="tools"><strong>识别原文</strong><span id="latency"></span></div>
+    <div class="readLine"><span id="tokens">等待输入</span><button id="revise" hidden><svg><use href="#i-pen"/></svg>修正</button></div>
+    <p id="recognitionHint">读数有误时可直接修改整行。</p>
+   </div>
+  </aside>
+ </div>
+ <section class="surface history">
+  <div class="tools">
+   <h2><svg><use href="#i-history"/></svg>计算记录 <span id="count">0</span></h2>
+   <div class="end"><button id="filter" aria-pressed="false">只看错题</button><button id="emptyHistory">清空记录</button></div>
+  </div>
+  <div id="records"></div>
+ </section>
+</main>
+<dialog id="editDialog">
+ <div class="tools"><h2 id="editTitle">修正算式</h2><button class="icon close" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div>
+ <p id="editHint">可以增删字符，例 12+7=19。键盘上的 * 和 / 可用于乘除。</p>
+ <form id="reviewForm">
+   <input id="correction" type="text" maxlength="31" autocomplete="off" spellcheck="false" aria-label="修正后的整行算式">
+   <p id="editWarn" role="alert"></p><div class="reviewButtons"><button type="button" id="cancelEdit">取消</button><button class="primary" type="submit">确认并计算</button></div>
+ </form>
+</dialog>
+<dialog id="details">
+ <div class="tools"><h2 id="dialogTitle">使用说明</h2><button class="icon close" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div>
+ <div id="dialogBody"></div>
+</dialog>
+<dialog id="screen">
+ <div class="projection">
+  <canvas id="pagePreview" width="1200" height="560"></canvas>
+  <div class="controlPanel">
+   <div class="tools"><h2>屏幕试拍</h2><button class="icon close" aria-label="退出试拍"><svg><use href="#i-x"/></svg></button></div>
+   <p>将 UnitV2 对准左侧算式。保持画面水平，让算式完整入镜。</p>
+   <img id="mini" alt="相机预览">
+   <div id="projectResult" aria-live="polite">等待镜头读到算式</div>
+   <button id="nextTrial" class="primary">换一题</button>
+   <button id="myWriting" class="button">使用我的手写</button>
+   <button id="stopTrial">停止相机并退出</button>
+  </div>
+ </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Additional dependencies for tests/browser_*.py and tests/preview_rate.py.
+# The unittest suite only needs requirements.txt.
+-r requirements.txt
+playwright>=1.49,<2

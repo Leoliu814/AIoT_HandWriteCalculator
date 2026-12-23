@@ -1,0 +1,11 @@
+{
+  "seed": 92453,
+  "steps": 5600,
+  "best_step": 5200,
+  "batch_size": 96,
+  "validation_lines": 800,
+  "validation_exact": 696,
+  "torch": "2.3.1+cu121",
+  "method": "CNN + CTC, generated lines",
+  "tokens": "_0123456789+-*/="
+}

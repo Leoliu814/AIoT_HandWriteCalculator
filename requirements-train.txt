@@ -1,0 +1,6 @@
+# Only for retraining. The published checkpoints were made with PyTorch 2.3.1.
+-r requirements.txt
+# Keep PyTorch 2.3.x compatible with the NumPy 1.x array interface.
+numpy<2
+opencv-python<4.12
+torch>=2.3.1,<3

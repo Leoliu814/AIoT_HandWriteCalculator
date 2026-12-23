@@ -1,0 +1,26 @@
+{
+  "seed": 217109,
+  "epochs": 36,
+  "best_epoch": 19,
+  "training_samples": 87700,
+  "validation_samples": 7660,
+  "validation_correct": 7627,
+  "validation_79_swaps": 0,
+  "torch": "2.3.1+cu121",
+  "base": {
+    "total": 10000,
+    "correct": 9926,
+    "n7": 1028,
+    "n9": 1009,
+    "seven_to_nine": 1,
+    "nine_to_seven": 2
+  },
+  "review": {
+    "total": 10000,
+    "correct": 9924,
+    "n7": 1028,
+    "n9": 1009,
+    "seven_to_nine": 0,
+    "nine_to_seven": 1
+  }
+}

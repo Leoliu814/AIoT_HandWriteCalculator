@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Keep the launcher and board package byte-identical on all platforms.
+*.cmd -text
+papermind/__init__.py -text
+*.jpg binary
+*.png binary
+*.npz binary
+*.zip binary

@@ -1,0 +1,6 @@
+# PaperMind 2.3 | Desktop runtime, tested on CPython 3.12 (64-bit).
+# UnitV2 uses the NumPy and OpenCV provided by its Linux firmware.
+numpy>=1.26.4,<2.3
+opencv-python>=4.10.0.84,<5
+Pillow>=10.2,<13
+paramiko>=2.8.1,<5

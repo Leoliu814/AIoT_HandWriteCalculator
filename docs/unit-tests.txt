@@ -1,0 +1,53 @@
+test_confident_front_skips_secondary_net (test_angles.AngleTests.test_confident_front_skips_secondary_net) ... ok
+test_crossing_four_at_the_start_is_not_an_operator (test_angles.AngleTests.test_crossing_four_at_the_start_is_not_an_operator) ... ok
+test_cutoff_ends_do_not_form_a_shorter_sum (test_angles.AngleTests.test_cutoff_ends_do_not_form_a_shorter_sum) ... ok
+test_no_glyph_edits_without_aligned_segments (test_angles.AngleTests.test_no_glyph_edits_without_aligned_segments) ... ok
+test_open_nine_and_seven (test_angles.AngleTests.test_open_nine_and_seven) ... ok
+test_same_jpegs_as_hardware_suite_on_local_reader (test_angles.AngleTests.test_same_jpegs_as_hardware_suite_on_local_reader) ... ok
+test_short_expression_roll (test_angles.AngleTests.test_short_expression_roll) ... ok
+test_swapped_order_and_double_digits (test_angles.AngleTests.test_swapped_order_and_double_digits) ... ok
+test_wrong_answers_remain_wrong (test_angles.AngleTests.test_wrong_answers_remain_wrong) ... ok
+test_answer (test_papermind.ArithmeticTests.test_answer) ... ok
+test_auto (test_papermind.ArithmeticTests.test_auto) ... ok
+test_fraction (test_papermind.ArithmeticTests.test_fraction) ... ok
+test_illegal (test_papermind.ArithmeticTests.test_illegal) ... ok
+test_long (test_papermind.ArithmeticTests.test_long) ... ok
+test_precedence (test_papermind.ArithmeticTests.test_precedence) ... ok
+test_api_rejects_bad_input (test_papermind.VisionTests.test_api_rejects_bad_input) ... ok
+test_close_crop (test_papermind.VisionTests.test_close_crop) ... ok
+test_direct_pad (test_papermind.VisionTests.test_direct_pad) ... ok
+test_division_and_one (test_papermind.VisionTests.test_division_and_one) ... ok
+test_frame_without_page_edges (test_papermind.VisionTests.test_frame_without_page_edges) ... ok
+test_light_and_rotation (test_papermind.VisionTests.test_light_and_rotation) ... ok
+test_manual (test_papermind.VisionTests.test_manual) ... ok
+test_negative_frames (test_papermind.VisionTests.test_negative_frames) ... ok
+test_read_on_paper_without_edges (test_papermind.VisionTests.test_read_on_paper_without_edges) ... ok
+test_repeats (test_papermind.VisionTests.test_repeats) ... ok
+test_rotate_photo (test_papermind.VisionTests.test_rotate_photo) ... ok
+test_ruled_notebook (test_papermind.VisionTests.test_ruled_notebook) ... ok
+test_scattered_position (test_papermind.VisionTests.test_scattered_position) ... ok
+test_single_digit_no_result (test_papermind.VisionTests.test_single_digit_no_result) ... ok
+test_spacing (test_papermind.VisionTests.test_spacing) ... ok
+test_tiny (test_papermind.VisionTests.test_tiny) ... ok
+test_unmarked_examples (test_papermind.VisionTests.test_unmarked_examples) ... ok
+test_unreliable_digit_still_calculates (test_papermind.VisionTests.test_unreliable_digit_still_calculates) ... ok
+test_bad_sequence_ids (test_preview.PreviewTests.test_bad_sequence_ids) ... ok
+test_fragmented_binary_response (test_preview.PreviewTests.test_fragmented_binary_response) ... ok
+test_latest_and_frozen_frames (test_preview.PreviewTests.test_latest_and_frozen_frames) ... ok
+test_preview_can_advance_while_ocr_is_blocked (test_preview.PreviewTests.test_preview_can_advance_while_ocr_is_blocked) ... ok
+test_rotate_discards_outdated_results (test_preview.PreviewTests.test_rotate_discards_outdated_results) ... ok
+test_rotation_matches_ocr_without_resampling (test_preview.PreviewTests.test_rotation_matches_ocr_without_resampling) ... ok
+test_board_suite_without_hardware (test_problems.ProblemsTests.test_board_suite_without_hardware) ... ok
+test_compact_pairs_vs_continuous_expressions (test_problems.ProblemsTests.test_compact_pairs_vs_continuous_expressions) ... ok
+test_identical_text_remains_two_problems (test_problems.ProblemsTests.test_identical_text_remains_two_problems) ... ok
+test_one_error_does_not_hide_other_rows (test_problems.ProblemsTests.test_one_error_does_not_hide_other_rows) ... ok
+test_photo_pad_and_board_inputs (test_problems.ProblemsTests.test_photo_pad_and_board_inputs) ... ok
+test_tall_digit_positions (test_problems.ProblemsTests.test_tall_digit_positions) ... ok
+test_trial_does_not_bypass_arithmetic_errors (test_problems.ProblemsTests.test_trial_does_not_bypass_arithmetic_errors) ... ok
+test_trial_for_valid_expression (test_problems.ProblemsTests.test_trial_for_valid_expression) ... ok
+test_two_columns_are_read_across (test_problems.ProblemsTests.test_two_columns_are_read_across) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 12.875s
+
+OK

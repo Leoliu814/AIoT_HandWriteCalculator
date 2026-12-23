@@ -1,0 +1,34 @@
+{
+  "seed": 51723,
+  "total": 1000,
+  "located": 1000,
+  "exact_read": 953,
+  "accepted": 919,
+  "tentative": 75,
+  "correct_tentative": 47,
+  "correct_result": 906,
+  "wrong_result": 13,
+  "review_or_no_output": 81,
+  "without_page_edges": {
+    "total": 334,
+    "located": 334,
+    "exact_read": 317,
+    "accepted": 309,
+    "tentative": 22,
+    "correct_tentative": 12,
+    "correct_result": 305,
+    "wrong_result": 4,
+    "review_or_no_output": 25
+  },
+  "with_page_edges": {
+    "total": 666,
+    "located": 666,
+    "exact_read": 636,
+    "accepted": 610,
+    "tentative": 53,
+    "correct_tentative": 35,
+    "correct_result": 601,
+    "wrong_result": 9,
+    "review_or_no_output": 56
+  }
+}

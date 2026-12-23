@@ -1,0 +1,291 @@
+{
+  "source": "Synthetic camera scenes, MNIST test digits and generated strokes",
+  "rotation": {
+    "seed": 940611,
+    "n": 360,
+    "angles": [
+      0,
+      5,
+      -5,
+      10,
+      -10,
+      18,
+      -18,
+      25,
+      -25,
+      33,
+      -33
+    ],
+    "dev": false,
+    "by_abs_angle": {
+      "0": {
+        "total": 360,
+        "v21": {
+          "exact": 345,
+          "correct_auto": 332,
+          "wrong_auto": 5,
+          "same_length": 357,
+          "swaps_79_same_length": 3
+        },
+        "v22": {
+          "exact": 345,
+          "correct_auto": 333,
+          "wrong_auto": 5,
+          "same_length": 357,
+          "swaps_79_same_length": 3
+        },
+        "gained_exact": 0,
+        "lost_exact": 0,
+        "lost_correct_auto": 0
+      },
+      "5": {
+        "total": 720,
+        "v21": {
+          "exact": 684,
+          "correct_auto": 654,
+          "wrong_auto": 11,
+          "same_length": 713,
+          "swaps_79_same_length": 8
+        },
+        "v22": {
+          "exact": 689,
+          "correct_auto": 655,
+          "wrong_auto": 11,
+          "same_length": 713,
+          "swaps_79_same_length": 8
+        },
+        "gained_exact": 5,
+        "lost_exact": 0,
+        "lost_correct_auto": 0
+      },
+      "10": {
+        "total": 720,
+        "v21": {
+          "exact": 682,
+          "correct_auto": 650,
+          "wrong_auto": 13,
+          "same_length": 715,
+          "swaps_79_same_length": 11
+        },
+        "v22": {
+          "exact": 687,
+          "correct_auto": 652,
+          "wrong_auto": 13,
+          "same_length": 715,
+          "swaps_79_same_length": 8
+        },
+        "gained_exact": 5,
+        "lost_exact": 0,
+        "lost_correct_auto": 0
+      },
+      "18": {
+        "total": 720,
+        "v21": {
+          "exact": 683,
+          "correct_auto": 659,
+          "wrong_auto": 16,
+          "same_length": 713,
+          "swaps_79_same_length": 11
+        },
+        "v22": {
+          "exact": 684,
+          "correct_auto": 659,
+          "wrong_auto": 16,
+          "same_length": 713,
+          "swaps_79_same_length": 10
+        },
+        "gained_exact": 1,
+        "lost_exact": 0,
+        "lost_correct_auto": 0
+      },
+      "25": {
+        "total": 720,
+        "v21": {
+          "exact": 681,
+          "correct_auto": 649,
+          "wrong_auto": 12,
+          "same_length": 707,
+          "swaps_79_same_length": 8
+        },
+        "v22": {
+          "exact": 683,
+          "correct_auto": 651,
+          "wrong_auto": 12,
+          "same_length": 709,
+          "swaps_79_same_length": 9
+        },
+        "gained_exact": 2,
+        "lost_exact": 0,
+        "lost_correct_auto": 0
+      },
+      "33": {
+        "total": 720,
+        "v21": {
+          "exact": 6,
+          "correct_auto": 6,
+          "wrong_auto": 8,
+          "same_length": 12,
+          "swaps_79_same_length": 0
+        },
+        "v22": {
+          "exact": 684,
+          "correct_auto": 650,
+          "wrong_auto": 12,
+          "same_length": 710,
+          "swaps_79_same_length": 9
+        },
+        "gained_exact": 678,
+        "lost_exact": 0,
+        "lost_correct_auto": 0
+      }
+    }
+  },
+  "front": {
+    "seed": 289431,
+    "n": 3000,
+    "angles": [
+      0
+    ],
+    "dev": false,
+    "by_abs_angle": {
+      "0": {
+        "total": 3000,
+        "v21": {
+          "exact": 2864,
+          "correct_auto": 2770,
+          "wrong_auto": 26,
+          "same_length": 2978,
+          "swaps_79_same_length": 16
+        },
+        "v22": {
+          "exact": 2877,
+          "correct_auto": 2777,
+          "wrong_auto": 26,
+          "same_length": 2978,
+          "swaps_79_same_length": 13
+        },
+        "gained_exact": 13,
+        "lost_exact": 0,
+        "lost_correct_auto": 0
+      }
+    }
+  },
+  "mild": {
+    "seed": 122233,
+    "n": 600,
+    "angles": [
+      0,
+      3,
+      -3,
+      8,
+      -8,
+      12,
+      -12,
+      16,
+      -16
+    ],
+    "dev": false,
+    "by_abs_angle": {
+      "0": {
+        "total": 600,
+        "v21": {
+          "exact": 574,
+          "correct_auto": 559,
+          "wrong_auto": 7,
+          "same_length": 598,
+          "swaps_79_same_length": 4
+        },
+        "v22": {
+          "exact": 578,
+          "correct_auto": 561,
+          "wrong_auto": 7,
+          "same_length": 598,
+          "swaps_79_same_length": 3
+        },
+        "gained_exact": 4,
+        "lost_exact": 0,
+        "lost_correct_auto": 0
+      },
+      "3": {
+        "total": 1200,
+        "v21": {
+          "exact": 1146,
+          "correct_auto": 1115,
+          "wrong_auto": 16,
+          "same_length": 1195,
+          "swaps_79_same_length": 8
+        },
+        "v22": {
+          "exact": 1152,
+          "correct_auto": 1120,
+          "wrong_auto": 16,
+          "same_length": 1195,
+          "swaps_79_same_length": 5
+        },
+        "gained_exact": 6,
+        "lost_exact": 0,
+        "lost_correct_auto": 0
+      },
+      "8": {
+        "total": 1200,
+        "v21": {
+          "exact": 1150,
+          "correct_auto": 1110,
+          "wrong_auto": 11,
+          "same_length": 1198,
+          "swaps_79_same_length": 13
+        },
+        "v22": {
+          "exact": 1159,
+          "correct_auto": 1116,
+          "wrong_auto": 11,
+          "same_length": 1198,
+          "swaps_79_same_length": 7
+        },
+        "gained_exact": 9,
+        "lost_exact": 0,
+        "lost_correct_auto": 0
+      },
+      "12": {
+        "total": 1200,
+        "v21": {
+          "exact": 1148,
+          "correct_auto": 1112,
+          "wrong_auto": 12,
+          "same_length": 1194,
+          "swaps_79_same_length": 8
+        },
+        "v22": {
+          "exact": 1155,
+          "correct_auto": 1115,
+          "wrong_auto": 12,
+          "same_length": 1194,
+          "swaps_79_same_length": 5
+        },
+        "gained_exact": 7,
+        "lost_exact": 0,
+        "lost_correct_auto": 0
+      },
+      "16": {
+        "total": 1200,
+        "v21": {
+          "exact": 1150,
+          "correct_auto": 1115,
+          "wrong_auto": 11,
+          "same_length": 1193,
+          "swaps_79_same_length": 6
+        },
+        "v22": {
+          "exact": 1155,
+          "correct_auto": 1120,
+          "wrong_auto": 11,
+          "same_length": 1193,
+          "swaps_79_same_length": 4
+        },
+        "gained_exact": 5,
+        "lost_exact": 0,
+        "lost_correct_auto": 0
+      }
+    }
+  }
+}
