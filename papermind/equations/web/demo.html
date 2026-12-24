@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1017"><title>PaperMind · 手写算式实时演示</title>
+<style>
+:root{--bg:#0b1017;--panel:#121a25;--line:#223041;--text:#eef3f8;--muted:#94a3b5;--faint:#75849b;--ok:#3ddc97;--warn:#ffb454;--bad:#ff6b6b;--accent:#9ad0ff;
+--sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono","Courier New",monospace}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+html,body{height:100%}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;
+background:radial-gradient(120% 90% at 15% 0%,#17232f 0%,var(--bg) 55%);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:12px 28px;border-bottom:1px solid var(--line)}
+.brand{font-size:24px;font-weight:800;letter-spacing:-.4px;white-space:nowrap}
+.brand span{font-size:15px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:12px;padding-left:12px;border-left:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 14px;border-radius:999px;font-size:20px;font-weight:700;white-space:nowrap;background:#1a2331;color:var(--muted);transition:background .25s,color .25s}
+.badge i{width:12px;height:12px;border-radius:50%;background:var(--faint)}
+.badge.stable{background:rgba(61,220,151,.15);color:var(--ok)}.badge.stable i{background:var(--ok);box-shadow:0 0 12px rgba(61,220,151,.9)}
+.badge.reading{background:rgba(255,180,84,.15);color:var(--warn)}.badge.reading i{background:var(--warn);animation:pulse .9s ease-in-out infinite}
+.badge.invalid,.badge.error{background:rgba(255,107,107,.15);color:var(--bad)}.badge.invalid i,.badge.error i{background:var(--bad)}
+.badge.none,.badge.waiting,.badge.ended{background:#1a2331;color:var(--muted)}
+@keyframes pulse{50%{opacity:.25}}
+.tools{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.button{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;border:1px solid transparent;background:var(--ok);color:#06231a;font:700 15px var(--sans);cursor:pointer;white-space:nowrap}
+.button:hover{filter:brightness(1.08)}
+.button:disabled{opacity:.55;cursor:progress}
+.button.ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.button.ghost:hover{background:#1b2532;filter:none}
+[hidden]{display:none!important}
+nav{display:flex;gap:2px;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+nav a{padding:6px 16px;border-radius:999px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--text);background:#1b2532}
+nav a[aria-current]{color:var(--text);background:#24303f}
+#fullscreen{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:600 15px var(--sans);cursor:pointer}
+#fullscreen:hover{background:#1b2532}
+#fullscreen svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;padding:20px 28px;min-height:0}
+.stage{display:flex;flex-direction:column;gap:14px;min-height:0}
+.preview{position:relative;flex:1 1 auto;min-height:0;border-radius:22px;overflow:hidden;background:#04070c;border:1px solid var(--line)}
+.view{position:absolute;inset:0}
+#frame{position:absolute;display:block;max-width:none;background:#04070c}
+#boxes{position:absolute;pointer-events:none}
+#boxes svg{display:block;width:100%;height:100%;overflow:visible}
+.box{fill:none;stroke-width:4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.box.ok{stroke:var(--ok)}.box.warn{stroke:var(--warn)}.box.bad{stroke:var(--bad)}
+.wait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 22px;border-radius:999px;background:rgba(11,16,23,.8);font-size:18px;color:var(--muted);white-space:nowrap}
+/* camera hints: in flow under the preview box (the preview yields the height), never over the picture */
+.advice{flex:none;padding:10px 22px;border-radius:16px;border:1px solid rgba(255,180,84,.45);background:rgba(255,180,84,.12);color:var(--warn);font-size:clamp(18px,3.3vh,28px);font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.advice div+div{margin-top:.3em}
+
+aside{display:flex;flex-direction:column;gap:18px;min-height:0;padding:22px 26px;border-radius:22px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.label{margin:0 0 8px;font-size:14px;font-weight:600;letter-spacing:.14em;color:var(--faint)}
+.label small{margin-left:10px;font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.lines{display:flex;flex-direction:column;gap:6px 16px}
+.lines.compact{flex-direction:row;flex-wrap:wrap;gap:8px 22px}
+.line{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;min-width:0}
+.line code{font-family:var(--mono);font-size:clamp(24px,4.9vh,44px);font-weight:600;overflow-wrap:anywhere}
+.lines.compact .line code{font-size:clamp(18px,3.3vh,30px);color:var(--muted)}
+.score{font-size:14px;color:var(--faint);white-space:nowrap}
+.line .raw{flex-basis:100%;font-size:15px;color:var(--warn)}
+.empty{font-size:22px;color:var(--faint)}
+/* a long list of recognised lines must not starve the rows below it: they repeat its lines */
+aside .lines{max-height:22vh;overflow:auto}
+.kind{display:inline-block;padding:5px 16px;border-radius:999px;font-size:clamp(15px,2.2vh,20px);font-weight:600;color:var(--accent);background:rgba(154,208,255,.12);border:1px solid rgba(154,208,255,.25)}
+.answer{font-size:clamp(56px,17.5vh,160px);font-weight:800;line-height:1.08;letter-spacing:.01em;min-width:0;transition:opacity .25s}
+.answer.ok{color:#fff}.answer.tentative{opacity:.5}.answer.bad{color:var(--bad)}.answer.idle{color:var(--muted)}
+.answer .big{display:inline-block;white-space:nowrap;font-size:1em}
+.answer.idle .big{font-size:.55em}.answer.bad .big{font-size:.7em}
+.answer .detail{display:block;margin-top:.35em;font-size:clamp(16px,2.4vh,22px);font-weight:500;line-height:1.45;color:var(--warn);white-space:normal;overflow-wrap:anywhere}
+/* arithmetic: one row per problem, the expression and then its verdict */
+.rows{display:grid;grid-template-columns:max-content minmax(0,1fr);justify-content:start;column-gap:2em;row-gap:.4em;
+ font-size:clamp(22px,min(4.2vh,3vw),44px);font-weight:800;line-height:1.2}
+.rows.one{display:block;font-size:clamp(48px,13vh,120px)}
+.row{display:contents}
+.row .expr{font-family:var(--mono);font-weight:600;white-space:nowrap;overflow-wrap:anywhere}
+.rows.one .expr{display:none}  /* the one problem is the recognised line right above */
+.outcome{display:flex;align-items:baseline;flex-wrap:wrap;gap:.05em .45em;align-self:center;min-width:0}
+.verdict,.fix{white-space:nowrap}
+/* several problems: the line(s) take at most 58 % of the width and the answer the rest; both wrap
+   rather than shrink the row, so the rows stay large (fit() only steps in when they are too tall) */
+.rows.wrap{grid-template-columns:fit-content(52%) minmax(0,1fr);column-gap:1.2em;row-gap:.3em}
+.rows.wrap .expr,.rows.wrap .verdict{white-space:normal;overflow-wrap:anywhere}
+.row.ok .verdict{color:var(--ok)}.row.bad .verdict{color:var(--bad)}.row.calc .verdict{color:var(--accent)}.row.na .verdict{color:var(--warn)}
+.issue{margin:10px 0 0;font-size:clamp(18px,3.3vh,28px);line-height:1.45;color:var(--warn);overflow-wrap:anywhere}
+.issue.bad{color:var(--bad)}.issue.idle{color:var(--muted);font-size:clamp(16px,2.4vh,22px)}
+.stepbox{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+/* the result of the last capture, under the camera image, until it is cleared */
+.pin{flex:none;border-radius:18px;padding:14px 20px 16px;border:1px solid rgba(61,220,151,.4);background:linear-gradient(180deg,#13231f,var(--panel))}
+.pin.warn{border-color:rgba(255,180,84,.6);background:linear-gradient(180deg,#251d11,var(--panel))}
+.pin-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-bottom:6px;color:var(--ok);font-size:14px;font-weight:700;letter-spacing:.14em}
+.pin.warn .pin-head{color:var(--warn)}
+.pin-head span{font-weight:500;letter-spacing:0;color:var(--muted)}
+.pin-head .kind{padding:2px 12px;font-size:14px}
+.pin-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2px 24px;align-items:start}
+.pin .lines .line code{font-size:clamp(16px,2.6vh,22px)}
+.pin .lines.compact{gap:4px 16px}
+#pin-answer{font-size:clamp(34px,9vh,80px)}
+.pin .rows{font-size:clamp(18px,3.2vh,28px);column-gap:1.4em}
+.pin .rows.one{font-size:clamp(28px,7vh,64px)}
+.pin .steps{font-size:clamp(15px,2.5vh,21px);line-height:1.6}
+.pin .stepbox{flex:none}
+.pin .issue{margin-top:4px;font-size:clamp(15px,2.4vh,20px)}
+.steps{counter-reset:step;list-style:none;margin:0;padding:0 4px 0 0;font-family:var(--mono);font-size:clamp(18px,3.3vh,30px);line-height:1.7;overflow:auto}
+.steps li{display:flex;gap:.7em;overflow-wrap:anywhere}
+.steps li::before{counter-increment:step;content:counter(step);flex:none;width:1.7em;height:1.7em;margin-top:.28em;border-radius:50%;background:#1c2735;color:var(--muted);font:600 .58em/1.7em var(--sans);text-align:center}
+.steps li:last-child{color:var(--ok);font-weight:700}
+.answer.fresh :is(.big,.row>*){animation:arrive .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes arrive{from{opacity:0;transform:translateY(10px)}}
+footer{display:flex;flex-wrap:wrap;gap:4px 22px;padding:8px 28px 10px;font-size:13px;color:var(--faint)}
+footer span{min-width:0;overflow-wrap:anywhere}
+footer b{font-weight:600;color:var(--muted)}
+@media (max-width:860px){
+ body{display:block;height:auto;overflow:auto}
+ header{padding:10px 12px;gap:8px 12px}
+ .brand{font-size:18px}.brand span{display:none}
+ .badge{font-size:15px;padding:6px 12px 6px 10px}.badge i{width:9px;height:9px}
+ .tools{margin-left:0;flex-basis:100%;justify-content:flex-start}
+ nav{flex:1 1 auto;min-width:0}nav a{flex:1 1 auto;padding:7px 8px;font-size:14px;text-align:center}
+ main{display:flex;flex-direction:column;gap:12px;padding:12px}
+ .stage{gap:10px}
+ .preview{flex:none;width:100%;aspect-ratio:16/9;border-radius:16px}
+ .advice{padding:8px 14px;font-size:clamp(16px,4.4vw,22px);line-height:1.5}
+ .pin{padding:12px 14px;border-radius:16px}
+ .pin-body{grid-template-columns:1fr}
+ #pin-answer{font-size:clamp(32px,11vw,56px)}
+ aside{padding:16px;gap:14px;border-radius:16px;overflow:visible}
+ aside .lines{max-height:none;overflow:visible}
+ .line code{font-size:24px}.lines.compact .line code{font-size:18px}
+ .score{font-size:12px}.line .raw{font-size:13px}
+ .answer{font-size:clamp(44px,20vw,96px)}
+ .rows{font-size:clamp(20px,6vw,30px);column-gap:1.2em}.rows.one{font-size:clamp(36px,12vw,64px)}
+ .steps{font-size:18px;overflow:visible}
+ footer{padding:4px 12px 14px;gap:4px 16px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">PaperMind<span>手写算式 · 实时演示</span></div>
+ <div class="badge" id="status" aria-live="polite"><i></i><span>等待画面</span></div>
+ <div class="tools">
+  <button class="button" id="capture" type="button" title="采集：读按下后约 1.5 秒的画面，投票后冻结结果（空格键）">采集</button>
+  <button class="button ghost" id="release" type="button" hidden>清除采集</button>
+  <nav aria-label="页面"><a href="/demo" aria-current="page">演示</a><a href="/test">测试</a><a href="/report">展示页</a><a href="/report/data">详细数据</a></nav>
+  <button id="fullscreen" type="button" title="全屏（F）"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg><span>全屏</span></button>
+ </div>
+</header>
+<main>
+ <section class="stage">
+  <div class="preview" aria-label="实时画面">
+   <div class="view" id="view">
+    <img id="frame" src="/stream" alt="实时画面" decoding="async">
+    <div id="boxes"></div>
+   </div>
+   <div class="wait" id="wait">正在加载识别模型…</div>
+  </div>
+  <div class="advice" id="advice" hidden></div>
+  <div class="pin" id="pin" hidden>
+   <div class="pin-head"><b>采集结果</b><span class="kind" id="pin-kind">—</span><span id="pin-meta"></span></div>
+   <div class="pin-body">
+    <div>
+     <div class="lines" id="pin-lines"></div>
+     <div class="answer" id="pin-answer"></div>
+     <p class="issue" id="pin-issue" hidden></p>
+    </div>
+    <div class="stepbox"><ul class="steps" id="pin-steps"></ul></div>
+   </div>
+  </div>
+ </section>
+ <aside>
+  <section>
+   <h2 class="label">识别结果<small id="run"></small></h2>
+   <div class="lines" id="lines"><div class="empty">等待画面</div></div>
+  </section>
+  <div><span class="kind" id="kind">—</span></div>
+  <section>
+   <h2 class="label">答案</h2>
+   <div class="answer idle" id="answer"><span class="big">等待画面</span></div>
+   <p class="issue" id="issue" hidden></p>
+  </section>
+  <section class="stepbox" id="stepbox">
+   <h2 class="label">解题步骤</h2>
+   <ul class="steps" id="steps"></ul>
+  </section>
+ </aside>
+</main>
+<footer>
+ <span>来源 <b id="source">—</b></span>
+ <span>后端 <b id="backend">—</b></span>
+ <span>帧率 <b id="fps">0</b> 帧/秒</span>
+ <span>耗时 <b id="ms">0</b> 毫秒</span>
+ <span>已处理 <b id="frames">0</b> 帧</span>
+</footer>
+<script nonce="__NONCE__">
+"use strict";
+const $ = (id) => document.getElementById(id);
+const SVG = "http://www.w3.org/2000/svg";
+const STATUS = {waiting: "等待画面", stable: "稳定", reading: "识别中", none: "未发现算式", invalid: "无法求解", error: "出错", ended: "输入已结束"};
+const KIND = {equation: "一元一次方程", function: "函数求值", arithmetic: "算术批改", problems: "多道题", unknown: "未识别类型"};
+const IDLE = {waiting: "等待画面", none: "未发现算式", invalid: "无法求解", reading: "识别中", ended: "无法求解"};
+const last = new WeakMap();  // element -> what it shows now; redrawn only when that changes
+const SUPER = {"0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻"};
+const MULTIPLE = ["arithmetic", "problems"];  // pages whose lines are listed compactly above the rows
+let online = true;
+let capturing = false;
+
+function node(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+// x^2 becomes x² (any negative or multi-digit power the same way).
+function powers(text) {
+  return String(text || "").replace(/\^(-?\d+)/g, (power) => Array.from(power.slice(1), (ch) => SUPER[ch] || ch).join(""));
+}
+
+// A recognised line as it is written: powers, and * / - become × ÷ − (/ is an operator there:
+// 16/4 is 16÷4). A decimal point is not touched, so 3.5 stays 3.5.
+function pretty(text) {
+  return powers(text).replace(/\*/g, "×").replace(/\//g, "÷").replace(/-/g, "−");
+}
+
+// A text the solver wrote (answers, results) already has × ÷ −; there / is a fraction bar
+// (x = 47/5), so it stays.
+function written(text) {
+  return powers(text).replace(/\*/g, "×").replace(/-/g, "−");
+}
+
+// The formula recogniser reports no confidence: such a line shows no percentage, ever.
+function noScore(line) {
+  return Boolean(line.noscore || (line.ocr && line.ocr.noscore));
+}
+
+// A page with several problems: solution.problems, one per problem in reading order; else null.
+function problemList(reading) {
+  const items = reading.solution && reading.solution.problems;
+  return Array.isArray(items) && items.length ? items : null;
+}
+
+function setStatus(name, text) {
+  const badge = $("status");
+  badge.className = "badge " + (name || "");
+  badge.querySelector("span").textContent = text || STATUS[name] || name;
+}
+
+// A reading is the live state or the result of a capture: found, lines, kind, solution, display,
+// answer, steps, issue. Each of the draw functions fills its element from one.
+function drawLines(host, lines, options = {}) {
+  const key = JSON.stringify([Boolean(options.compact), lines.map((line) => [line.normalized || line.text, line.repaired ? [line.text, line.repair] : 0])]);
+  if (key !== last.get(host)) {
+    last.set(host, key);
+    host.replaceChildren();
+    host.classList.toggle("compact", Boolean(options.compact));
+    if (!lines.length && options.empty !== null) host.appendChild(node("div", "empty", options.empty));
+    for (const line of lines) {
+      const item = node("div", "line");
+      item.appendChild(node("code", "", pretty(line.normalized || line.text)));
+      item.appendChild(node("span", "score"));
+      if (line.repaired) {
+        item.appendChild(node("div", "raw", "已自动修正：" + (line.text || "") + (line.repair ? "（" + line.repair + "）" : "") + "，请核对"));
+      }
+      host.appendChild(item);
+    }
+  }
+  host.querySelectorAll(".score").forEach((score, index) => {
+    const line = lines[index];
+    score.textContent = options.scores === false || !line || noScore(line) ? "" : "置信度 " + Math.round(100 * (line.score || 0)) + "%";
+  });
+}
+
+// Arithmetic: one row per problem. Several problems come as solution.lines (null where a line
+// could not be evaluated), a single problem as the result itself.
+function arithmeticRows(solution, reading) {
+  const items = Array.isArray(solution.lines) ? solution.lines : [solution];
+  const lines = reading.lines || [];
+  const list = node("div", "rows " + (items.length > 1 ? "many" : "one"));
+  items.forEach((item, index) => {
+    const check = item && item.mode === "check";
+    const shown = item ? written(item.expression + (check ? " = " + item.answer : ""))
+      : lines.length === items.length ? pretty(lines[index].normalized || lines[index].text) : "";
+    const tone = !item ? "na" : item.correct === true ? "ok" : item.correct === false ? "bad" : "calc";
+    const row = node("div", "row " + tone);
+    row.style.setProperty("--i", index);
+    row.appendChild(node("code", "expr", shown));
+    const outcome = node("span", "outcome");
+    if (!item) outcome.appendChild(node("span", "verdict", "无法判断"));
+    else if (item.correct === true) outcome.appendChild(node("span", "verdict", "✓ 正确"));
+    else if (item.correct === false) outcome.append(node("span", "verdict", "✗ 错误"), node("span", "fix", "正解 " + written(item.result)));
+    else outcome.appendChild(node("span", "verdict", "= " + written(item.result) + (item.approx ? "  " + item.approx : "")));
+    row.appendChild(outcome);
+    list.appendChild(row);
+  });
+  return list;
+}
+
+// A page with several problems: one row per problem, its recognised line(s) then its answer, or
+// why it could not be solved (in the warn colour).
+function problemRows(problems) {
+  const list = node("div", "rows many wrap");  // wrap: an answer may break to a second line, so the row stays large
+  problems.forEach((item, index) => {
+    const answer = item ? item.display : "";
+    const row = node("div", "row " + (answer ? "ok" : "na"));
+    row.style.setProperty("--i", index);
+    row.appendChild(node("code", "expr", ((item && item.lines) || []).map(pretty).join("   ")));
+    const outcome = node("span", "outcome");
+    outcome.appendChild(node("span", "verdict", written(answer) || (item && item.issue) || "无法求解"));
+    row.appendChild(outcome);
+    list.appendChild(row);
+  });
+  return list;
+}
+
+// tone.classes colour the box (ok | tentative | bad | idle); tone.idle is the word shown when
+// there is nothing to solve. Everything comes from this one reading, so a page that cannot be
+// solved never keeps the answer of the page before.
+function drawAnswer(box, reading, tone) {
+  const solution = reading.solution;
+  const content = JSON.stringify([reading.kind, reading.display, solution, reading.error, tone.idle]);  // the idle word too: 未发现算式 -> 识别中
+  const fresh = content !== last.get(box);
+  last.set(box, content);
+  box.className = "answer " + tone.classes.join(" ") + " fresh";  // 'fresh' stays: only new nodes animate
+  if (!fresh) return;
+  box._refit = null;
+  box.replaceChildren();
+  const problems = problemList(reading);
+  if (problems) {
+    const rows = problemRows(problems);
+    box.appendChild(rows);
+    box._refit = () => fit(box, rows, 16);
+  } else if (solution && reading.kind === "arithmetic") {
+    const rows = arithmeticRows(solution, reading);
+    box.appendChild(rows);
+    box._refit = () => fit(box, rows, 16);
+  } else {
+    const big = node("span", "big", reading.error ? "出错" : solution ? written(reading.display) || reading.answer || "—" : tone.idle);
+    box.appendChild(big);
+    if (reading.error) box.appendChild(node("span", "detail", reading.error));
+    box._refit = () => fit(box, big, 28);
+  }
+  box._refit();
+}
+
+// As large as the panel allows: whatever sticks out of the box (a long answer on one line, a long
+// row) shrinks until it fits. The CSS font size is the maximum; fit() starts from it every time.
+// Several rows must also fit the height of the panel, where the panel has a fixed height (the
+// desktop demo): they may take all but what the other headings need and at most 70 % of it, so
+// that the steps (which scroll) keep a share.
+function fit(box, content, floor) {
+  content.style.fontSize = "";
+  let size = parseFloat(getComputedStyle(content).fontSize) || 96;
+  for (let i = 0; i < 4 && size > floor; i++) {
+    const used = Math.max(content.getBoundingClientRect().width, content.scrollWidth);
+    if (used <= box.clientWidth) break;
+    size = Math.max(floor, Math.floor((size * box.clientWidth) / used));
+    content.style.fontSize = size + "px";
+  }
+  const panel = box.closest("aside");
+  if (!panel || content.classList.contains("one") || getComputedStyle(panel).overflow === "visible") return;
+  const section = box.parentElement;
+  const style = getComputedStyle(panel);
+  const others = Array.from(panel.children).filter((child) => child !== section && !child.classList.contains("stepbox"));
+  const taken = others.reduce((sum, child) => sum + child.getBoundingClientRect().height, 0)
+    + parseFloat(style.rowGap) * (panel.children.length - 1)
+    + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
+    + section.getBoundingClientRect().height - box.getBoundingClientRect().height;
+  const room = Math.min(panel.clientHeight - taken, panel.clientHeight * 0.7);
+  // Rows wrap, so their height jumps with the font size: bisect for the largest size that fits.
+  const tall = () => Math.max(content.getBoundingClientRect().height, content.scrollHeight);
+  if (tall() > room) {
+    let low = floor, high = size;  // low is the smallest size allowed; high did not fit
+    for (let i = 0; i < 7 && high - low > 1; i++) {
+      const middle = (low + high) >> 1;
+      content.style.fontSize = middle + "px";
+      if (tall() <= room) low = middle; else high = middle;
+    }
+    content.style.fontSize = low + "px";
+  }
+}
+
+function drawSteps(list, steps, kind) {
+  const key = JSON.stringify(steps);
+  if (key !== last.get(list)) {
+    last.set(list, key);
+    list.replaceChildren(...steps.map((text) => node("li", "", text)));
+  }
+  list.closest(".stepbox").hidden = !steps.length || kind === "arithmetic";  // the rows show them
+}
+
+// Thick line boxes over the preview, in the colour of the status.
+function drawBoxes(lines, tone) {
+  const key = tone + JSON.stringify(lines.map((line) => line.quad));
+  if (key === last.get($("boxes"))) return;
+  last.set($("boxes"), key);
+  const host = $("boxes");
+  host.replaceChildren();
+  if (!lines.length || !lines[0].quad) return;
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("viewBox", "0 0 1000 1000");
+  svg.setAttribute("preserveAspectRatio", "none");
+  for (const line of lines) {
+    if (!line.quad) continue;
+    const poly = document.createElementNS(SVG, "polygon");
+    poly.setAttribute("points", line.quad.map((p) => (p[0] * 1000).toFixed(1) + "," + (p[1] * 1000).toFixed(1)).join(" "));
+    poly.setAttribute("class", "box " + tone);
+    poly.setAttribute("vector-effect", "non-scaling-stroke");
+    svg.appendChild(poly);
+  }
+  host.appendChild(svg);
+}
+
+// The result of the last capture stays under the camera image until it is cleared.
+function renderPin(frozen) {
+  const pin = $("pin");
+  pin.hidden = !frozen;
+  $("release").hidden = !frozen;
+  if (!frozen) return;
+  const found = Boolean(frozen.found);
+  const solution = frozen.solution;
+  pin.classList.toggle("warn", !frozen.ok);
+  $("pin-kind").textContent = found ? (KIND[frozen.kind] || "—") : "未识别";
+  $("pin-meta").textContent = (found ? (frozen.votes || 0) + "/" + (frozen.frames || 0) + " 帧读数一致"
+    + (frozen.support ? "（" + Math.round(100 * frozen.support) + "%）" : "") : "读到 " + (frozen.frames || 0) + " 帧")
+    + (frozen.ok ? "" : "  · 请核对");
+  const lines = found ? frozen.lines || [] : [];
+  drawLines($("pin-lines"), lines, {compact: MULTIPLE.includes(frozen.kind) && lines.length > 1, scores: false, empty: null});
+  drawAnswer($("pin-answer"), frozen, !found ? {classes: ["idle"], idle: "未读到算式"}
+    : solution ? {classes: frozen.ok ? ["ok"] : ["ok", "tentative"], idle: ""} : {classes: ["bad"], idle: "无法求解"});
+  const issue = $("pin-issue");
+  issue.textContent = found ? (frozen.message || frozen.issue || "") : "";
+  issue.hidden = !issue.textContent;
+  drawSteps($("pin-steps"), found ? frozen.steps || [] : [], frozen.kind);
+}
+
+function render(state) {
+  const name = state.error ? "error" : state.status;
+  const voting = Boolean(state.window_votes);
+  setStatus(name, state.error ? "出错" : "");
+  $("source").textContent = state.source || "—";
+  $("backend").textContent = state.backend || "—";
+  $("fps").textContent = (state.fps || 0).toFixed(1);
+  $("ms").textContent = Math.round(state.ms || 0);
+  $("frames").textContent = state.frames || 0;
+  $("wait").hidden = Boolean(state.frames);
+  $("run").textContent = !state.found || name === "ended" ? ""
+    : voting ? (state.status === "stable" ? "已稳定显示 " + (state.held || 0) + " 秒"
+                                          : "读数还不稳定 · " + Math.round(100 * (state.support || 0)) + "% 的帧一致")
+    : state.stable ? "连续 " + state.run + " 帧读数一致" : "第 " + state.run + " 帧，需 " + state.needed + " 帧一致";
+  const lines = state.lines || [];
+  drawLines($("lines"), lines, {compact: MULTIPLE.includes(state.kind) && lines.length > 1, empty: "尚未识别到算式"});
+  $("kind").textContent = state.found ? (KIND[state.kind] || "—") : "—";
+  const solution = state.solution;
+  drawAnswer($("answer"), state, solution ? {classes: name === "reading" ? ["ok", "tentative"] : ["ok"], idle: ""}
+    : name === "invalid" || name === "error" ? {classes: ["bad"], idle: "无法求解"} : {classes: ["idle"], idle: IDLE[name] || "—"});
+  const issue = $("issue");
+  issue.textContent = state.issue || "";
+  issue.className = "issue " + (name === "invalid" ? "bad" : name === "none" || name === "waiting" ? "idle" : "warn");
+  issue.hidden = !issue.textContent || Boolean(state.error);  // an engine error is shown by the answer itself
+  drawSteps($("steps"), state.steps || [], state.kind);
+  drawBoxes(lines, name === "error" ? "bad" : name === "reading" ? "warn" : solution ? "ok" : "bad");
+  renderAdvice(state);
+  renderPin(state.frozen);
+}
+
+// Camera hints (state.diag.advice) while nothing is on display: in flow under the preview, never
+// over the picture, and large enough to read from the back of a room.
+function renderAdvice(state) {
+  const box = $("advice");
+  const advice = Array.isArray(state.diag && state.diag.advice) ? state.diag.advice.filter((text) => typeof text === "string" && text) : [];
+  const show = !state.error && Boolean(advice.length) && (state.status === "none" || state.status === "reading");
+  box.hidden = !show;
+  if (!show) return;
+  const key = advice.join("\n");
+  if (key === last.get(box)) return;
+  last.set(box, key);
+  box.replaceChildren(...advice.map((text) => node("div", "", text)));
+}
+
+function offline() {
+  if (!online) return;
+  online = false;
+  const box = $("answer");
+  last.delete(box);
+  box.className = "answer bad";
+  const big = node("span", "big", "服务已断开");
+  box.replaceChildren(big, node("span", "detail", "请确认 equations_live.py 仍在运行，页面会自动重连"));
+  box._refit = () => fit(box, big, 28);
+  box._refit();
+  setStatus("error", "服务已断开或无法连接");
+}
+
+// One request at a time, the next one 250 ms after the last: answers can never arrive out of order.
+async function poll() {
+  try {
+    const response = await fetch("/api/state", {cache: "no-store"});
+    if (!response.ok) throw new Error(response.status);
+    online = true;
+    render(await response.json());
+  } catch (error) {
+    offline();
+  } finally {
+    setTimeout(poll, 250);
+  }
+}
+
+// The capture button: the server reads about capture_ms after the press, votes once and freezes
+// the result. A press while a capture is under way joins it.
+async function capture() {
+  if (capturing) return;
+  capturing = true;
+  const button = $("capture");
+  button.disabled = true;
+  button.textContent = "采集中…";
+  button.textContent = "采集";
+  try {
+    const response = await fetch("/api/capture", {method: "POST"});
+    if (!response.ok) throw new Error(response.status);
+    online = true;
+    render(await (await fetch("/api/state", {cache: "no-store"})).json());
+  } catch (error) {
+    button.textContent = "采集失败";  // the server said why in its own log; the page goes on
+    setTimeout(() => { button.textContent = "采集"; }, 1500);
+  } finally {
+    button.disabled = false;
+    capturing = false;
+  }
+}
+
+async function release() {
+  try {
+    const response = await fetch("/api/capture/clear", {method: "POST"});
+    if (!response.ok) throw new Error(response.status);
+    online = true;
+    render(await (await fetch("/api/state", {cache: "no-store"})).json());
+  } catch (error) {
+    offline();
+  }
+}
+
+// The stream image keeps its own proportions inside the preview; the boxes sit exactly on it,
+// so the frame fractions of the quads map onto the image and nothing else.
+function layoutFrame() {
+  const view = $("view"), image = $("frame"), boxes = $("boxes");
+  const width = view.clientWidth, height = view.clientHeight;
+  const natural = image.naturalWidth && image.naturalHeight ? [image.naturalWidth, image.naturalHeight] : [16, 9];
+  const scale = Math.min(width / natural[0], height / natural[1]);
+  const w = Math.round(natural[0] * scale), h = Math.round(natural[1] * scale);
+  const x = Math.round((width - w) / 2), y = Math.round((height - h) / 2);
+  for (const layer of [image, boxes]) {
+    layer.style.left = x + "px";
+    layer.style.top = y + "px";
+    layer.style.width = w + "px";
+    layer.style.height = h + "px";
+  }
+}
+
+function toggleFullscreen() {
+  const request = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  request.catch(() => {});  // refused (no user gesture, kiosk): the page simply stays as it is
+}
+
+document.addEventListener("fullscreenchange", () => {
+  const on = Boolean(document.fullscreenElement);
+  $("fullscreen").querySelector("span").textContent = on ? "退出全屏" : "全屏";
+});
+$("fullscreen").addEventListener("click", toggleFullscreen);
+$("capture").addEventListener("click", capture);
+$("release").addEventListener("click", release);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "f" || event.key === "F") toggleFullscreen();
+  if (event.code === "Space" && !(event.target instanceof HTMLButtonElement)) {
+    event.preventDefault();  // the page must not scroll
+    capture();
+  }
+});
+// Back from the report: a page restored from cache would show a frozen stream.
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) location.reload();
+});
+$("frame").addEventListener("load", layoutFrame);
+$("frame").addEventListener("error", () => setTimeout(() => { $("frame").src = "/stream?" + Date.now(); }, 1000));
+window.addEventListener("resize", () => {
+  layoutFrame();
+  for (const box of [$("answer"), $("pin-answer")]) if (box._refit) box._refit();
+});
+new ResizeObserver(layoutFrame).observe($("view"));  // the capture card changes the height of the preview
+layoutFrame();
+poll();
+</script>
+</body>
+</html>
