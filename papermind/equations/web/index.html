@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f5f1"><title>PaperMind · 方程实时测试</title>
+<style>
+:root{--text:#182f2b;--ink:#133d37;--green:#12584c;--muted:#65756f;--line:#dde5df;--paper:#fbfcf9;--soft:#eaf2ed;--accent:#dff5a1;--warn:#b2561b;--red:#a43e29;--radius:18px}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;margin:0;background:#f2f5f1;color:var(--text);font-size:15px;-webkit-font-smoothing:antialiased}
+header{background:#fff;border-bottom:1px solid #e2e7e2}
+.bar{max-width:1240px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.5px;color:#133e38}
+.brand span{font-size:14px;font-weight:500;color:#60746d;border-left:1px solid #d5dfd9;padding-left:14px;margin-left:12px;letter-spacing:.3px;white-space:nowrap}
+.bar{flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px;background:#eef1ee;color:#5c6a66;white-space:nowrap}
+.badge i{width:9px;height:9px;border-radius:50%;background:#9fabaa;box-shadow:0 0 0 4px #f1f3f2}
+.badge.stable{background:#e3f5e9;color:#1c6b43}.badge.stable i{background:#2b9868}
+.badge.reading{background:#fff1e0;color:#9a4a12}.badge.reading i{background:#e58a2b}
+.badge.invalid{background:#fbe6e1;color:var(--red)}.badge.invalid i{background:#c44a31}
+.badge.error{background:#fbe6e1;color:var(--red)}.badge.error i{background:#c44a31}
+main{max-width:1240px;margin:22px auto 40px;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(340px,1fr);gap:22px}
+.surface{border:1px solid var(--line);background:#fff;border-radius:var(--radius);box-shadow:0 4px 12px rgba(23,39,31,.03);min-width:0}
+.stage{display:flex;flex-direction:column;gap:12px;min-width:0}
+.preview{display:flex;flex-direction:column;overflow:hidden}
+.preview img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#1d2321}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 20px;font-size:13px;color:var(--muted);border-top:1px solid #e6ebe4}
+.meta span{min-width:0;overflow-wrap:anywhere}  /* the backend label is long: it wraps, it never widens the page */
+/* camera hints: in flow under the preview box, never over the picture */
+.advice{padding:12px 18px;border:1px solid #f0d3b5;border-radius:14px;background:#fdf6ee;color:var(--warn);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.advice[hidden]{display:none}
+.advice div+div{margin-top:4px}
+.meta b{color:var(--ink);font-weight:600}
+.panel{padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+h2{font-size:15px;font-weight:650;margin:0 0 8px;letter-spacing:.2px;display:flex;align-items:space-between;justify-content:space-between}
+h2 small{font-size:12px;color:var(--muted);font-weight:500}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.button{font:600 15px/1 "Segoe UI","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;padding:12px 22px;border-radius:999px;border:1px solid #0d463c;background:#12584c;color:#fff;cursor:pointer;transition:background .15s,opacity .15s}
+.button:hover{background:#0d463c}.button:disabled{opacity:.6;cursor:progress}
+.button.ghost{background:#fff;color:#12584c;border-color:#b9d3c6}
+.button.ping{animation:ping .9s ease-in-out infinite}
+@keyframes ping{50%{box-shadow:0 0 0 7px rgba(18,88,76,.14)}}
+.hint{flex:1 1 180px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.support{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:13px;color:var(--muted);line-height:1.5}
+.support[hidden]{display:none}
+.track{height:6px;background:#e7eeea;border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:#4caa86;transition:width .25s,background .25s}
+.support.low .track i{background:#e58a2b}
+.lines{display:flex;flex-direction:column;gap:8px;min-height:28px}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:9px 12px;border-radius:11px;background:var(--paper);border:1px solid #e6ebe4}
+.line code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:19px;color:var(--ink);letter-spacing:.5px}
+.line .raw{grid-column:1/3;font-size:12.5px;color:var(--warn)}
+.line .raw.model{color:var(--muted)}  /* what the recogniser read, before the line was written out */
+.score{font-size:12px;color:var(--muted);align-self:center;white-space:nowrap}
+.score.noscore{color:var(--green)}
+.bar-score{grid-column:1/3;height:3px;background:#e7eeea;border-radius:2px;overflow:hidden}
+.bar-score i{display:block;height:100%;background:#4caa86;width:0;transition:width .2s}
+.bar-score.low i{background:#e58a2b}
+.candidates{display:flex;flex-direction:column;gap:3px;margin-top:8px;font-size:13px;color:var(--muted)}
+.candidates:empty{display:none}
+.candidates code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#4d6059}
+.pin{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1px solid #cfe3d6;border-radius:14px;background:#f3faf4}
+.pin[hidden]{display:none}
+.pin.warn{border-color:#f0d3b5;background:#fdf6ee}
+.pin .title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;font-size:13px;font-weight:650;color:#12584c}
+.pin .title span{font-weight:500;color:var(--muted)}
+.answer{font-size:30px;font-weight:700;color:#133e38;letter-spacing:.5px;line-height:1.2;min-height:44px;word-break:normal;overflow-wrap:anywhere}  /* a number wraps whole; a long unbroken line still fits */
+.answer.ok{color:#12584c}.answer.bad{color:var(--red);font-size:22px}
+.pin .answer{font-size:30px}
+/* a page with several problems: one numbered row per problem, its line(s) then its answer */
+.answer.problems{counter-reset:prob;font-size:15px;font-weight:400;letter-spacing:0;word-break:normal;line-height:1.5;min-height:0}
+.prob{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:9px 0;border-top:1px solid var(--line)}
+.prob:first-child{border-top:0;padding-top:0}
+.prob::before{content:counter(prob) ".";counter-increment:prob;min-width:1.4em;font-size:14px;font-weight:650;color:var(--muted)}
+.prob code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:19px;color:var(--ink);overflow-wrap:anywhere}
+.prob .result{font-size:22px;font-weight:700;color:#12584c;overflow-wrap:anywhere}
+.prob .result.warn{font-size:15px;font-weight:600;line-height:1.6;color:var(--warn)}
+.pin .prob code{font-size:17px}.pin .prob .result{font-size:20px}
+.kind{display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--green);margin-right:8px}
+ol{margin:0;padding-left:22px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:15px;line-height:1.9;color:#2a3f3a;max-height:230px;overflow:auto}
+.pin ol{max-height:150px}
+.lines[hidden]{display:none}
+.empty{color:var(--muted);font-size:14px}
+.issue{font-size:14px;color:var(--warn);line-height:1.6}
+.issue:empty{display:none}
+footer{max-width:1240px;margin:0 auto 30px;padding:0 24px;font-size:13px;color:var(--muted)}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+@media (max-width:480px){.bar{gap:10px}.brand span{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <div class="brand">PaperMind<span>手写方程 · 实时测试</span></div>
+ <div class="badge" id="status"><i></i><span>等待画面</span></div>
+</div></header>
+<main>
+ <div class="stage">
+  <section class="surface preview">
+   <img id="frame" src="/stream" alt="实时画面">
+   <div class="meta">
+    <span>来源 <b id="source">—</b></span>
+    <span>后端 <b id="backend">—</b></span>
+    <span>帧率 <b id="fps">0</b> 帧/秒</span>
+    <span>耗时 <b id="ms">0</b> 毫秒</span>
+    <span>已处理 <b id="frames">0</b> 帧</span>
+   </div>
+  </section>
+  <div class="advice" id="advice" hidden></div>
+ </div>
+ <aside class="surface panel">
+  <div class="actions">
+   <button class="button" id="capture" type="button">采集</button>
+   <button class="button ghost" id="release" type="button" hidden>清除采集结果</button>
+   <span class="hint" id="hint">每一帧直接识别、直接显示。「采集」读按下后约 1.5 秒的画面，结果冻结（空格键）。</span>
+  </div>
+  <div class="support" id="support" hidden><span id="support-text"></span><div class="track"><i id="support-bar"></i></div></div>
+  <div><h2>识别结果 <small id="run"></small></h2><div class="lines" id="lines"><div class="empty">尚未识别到算式</div></div><div class="candidates" id="candidates"></div></div>
+  <div class="pin" id="pin" hidden>
+   <div class="title"><b>采集结果</b><span id="pin-meta"></span></div>
+   <div class="lines" id="pin-lines"></div>
+   <div class="answer" id="pin-answer"></div>
+   <p class="issue" id="pin-issue"></p>
+   <ol id="pin-steps"></ol>
+  </div>
+  <div><h2>类型</h2><div><span class="kind" id="kind">—</span></div></div>
+  <div><h2>答案</h2><div class="answer" id="answer">—</div><p class="issue" id="issue"></p></div>
+  <div><h2>解题步骤</h2><ol id="steps"></ol></div>
+ </aside>
+</main>
+<footer>服务只在本机 127.0.0.1 运行。按 Ctrl+C 停止；画面不会被保存。</footer>
+<script nonce="__NONCE__">
+"use strict";
+const $ = (id) => document.getElementById(id);
+const STATUS = {waiting: "等待画面", stable: "稳定", reading: "识别中", none: "未发现算式", invalid: "无法求解", error: "出错", ended: "输入已结束"};
+const KIND = {equation: "一元一次方程", function: "函数求值", arithmetic: "算式", problems: "多道题", unknown: "未识别类型"};
+// Everything below is rebuilt only when its content changed: polling four times a second must
+// not make the page flicker.
+const seen = {lines: null, steps: null, candidates: null, pin: null, answer: null, "pin-answer": null, advice: null, hint: null};
+const SUPER = {"0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻"};
+
+// x^2 becomes x² (any negative or multi-digit power the same way).
+function powers(text) {
+  return String(text || "").replace(/\^(-?\d+)/g, (power) => Array.from(power.slice(1), (ch) => SUPER[ch] || ch).join(""));
+}
+
+// A recognised line as it is written: powers, and * / - become × ÷ − (/ is an operator there:
+// 16/4 is 16÷4). A decimal point is not touched, so 3.5 stays 3.5.
+function pretty(text) {
+  return powers(text).replace(/\*/g, "×").replace(/\//g, "÷").replace(/-/g, "−");
+}
+
+// A text the solver wrote (answers, results) already has × ÷ −; there / is a fraction bar
+// (x = 47/5), so it stays.
+function written(text) {
+  return powers(text).replace(/\*/g, "×").replace(/-/g, "−");
+}
+
+// The formula recogniser reports no confidence: such lines get no bar and no percentage.
+function noScore(line) {
+  return Boolean(line.noscore || (line.ocr && line.ocr.noscore));
+}
+
+// A page with several problems: solution.problems, one per problem in reading order; else null.
+function problemList(reading) {
+  const items = reading.solution && reading.solution.problems;
+  return Array.isArray(items) && items.length ? items : null;
+}
+
+function setStatus(name, text) {
+  const badge = $("status");
+  badge.className = "badge " + (name || "");
+  badge.querySelector("span").textContent = text || STATUS[name] || name;
+}
+
+function lineList(host, lines) {
+  host.replaceChildren();
+  if (!lines.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "尚未识别到算式";
+    host.appendChild(empty);
+    return;
+  }
+  for (const line of lines) {
+    const item = document.createElement("div");
+    item.className = "line";
+    const code = document.createElement("code");
+    code.textContent = pretty(line.normalized || line.text);
+    if (noScore(line)) {
+      const tag = document.createElement("span");
+      tag.className = "score noscore";
+      tag.textContent = "公式模型";
+      item.append(code, tag);
+    } else {
+      const score = document.createElement("span");
+      score.className = "score";
+      score.textContent = "置信度 " + Math.round(100 * (line.score || 0)) + "%";
+      const bar = document.createElement("div");
+      bar.className = "bar-score" + ((line.score || 0) < 0.85 ? " low" : "");
+      const fill = document.createElement("i");
+      fill.style.width = Math.round(100 * Math.max(0, Math.min(1, line.score || 0))) + "%";
+      bar.appendChild(fill);
+      item.append(code, score, bar);
+    }
+    if (line.ocr && line.ocr.raw) {
+      const model = document.createElement("div");
+      model.className = "raw model";
+      model.textContent = "模型原文：" + line.ocr.raw;
+      item.appendChild(model);
+    }
+    if (line.repaired) {
+      const raw = document.createElement("div");
+      raw.className = "raw";
+      raw.textContent = "已自动修正：" + (line.text || "") + (line.repair ? "（" + line.repair + "）" : "") + "，请核对";
+      item.appendChild(raw);
+    }
+    host.appendChild(item);
+  }
+}
+
+function renderLines(lines) {
+  const key = JSON.stringify(lines.map((line) => [line.normalized || line.text, noScore(line) ? "noscore" : Math.round(100 * (line.score || 0)),
+    line.repaired ? [line.text, line.repair] : 0, (line.ocr && line.ocr.raw) || 0]));
+  if (key === seen.lines) return;
+  seen.lines = key;
+  lineList($("lines"), lines);
+}
+
+function renderSteps(host, steps) {
+  const key = JSON.stringify(steps);
+  if (key === seen[host.id]) return;
+  seen[host.id] = key;
+  host.replaceChildren(...steps.map((text) => { const li = document.createElement("li"); li.textContent = text; return li; }));
+}
+
+// How much of the vote the reading on display holds: counted frames of the last window seconds.
+function renderSupport(state) {
+  const box = $("support");
+  box.hidden = !state.window_votes;
+  if (!state.window_votes) return;
+  const support = state.support || 0, votes = state.votes || 0, total = state.window_votes;
+  const scored = (state.lines || []).some((line) => !noScore(line));
+  box.classList.toggle("low", state.found && state.status !== "stable");
+  $("support-bar").style.width = Math.round(100 * (state.found ? support : 0)) + "%";
+  $("support-text").textContent = state.found
+    ? "过去 " + state.window + " 秒读到 " + total + " 帧，" + votes + " 帧是这一读法（" + Math.round(100 * support) + "%）"
+      + (scored ? "，平均置信度 " + Math.round(100 * (state.confidence || 0)) + "%" : "")
+    : "过去 " + state.window + " 秒读到 " + total + " 帧，还没有一致的读法";
+}
+
+function renderCandidates(candidates) {
+  const key = JSON.stringify(candidates || []);
+  if (key === seen.candidates) return;
+  seen.candidates = key;
+  const box = $("candidates");
+  box.replaceChildren();
+  for (const item of candidates || []) {
+    const row = document.createElement("div");
+    const code = document.createElement("code");
+    code.textContent = pretty(item.lines.join("   "));
+    row.append("其他读法 ", code, "（" + Math.round(100 * item.share) + "% 的帧）");
+    box.appendChild(row);
+  }
+}
+
+// The answer of a reading: one numbered row per problem on a page with several (its recognised
+// line(s), then its answer, or why it could not be solved), else the text given. The same for
+// the live reading and for a frozen capture. True when it drew rows.
+function fillAnswer(box, reading, text, classes) {
+  const problems = problemList(reading);
+  const key = JSON.stringify([problems, text]);
+  if (seen[box.id] === key) return Boolean(problems);
+  seen[box.id] = key;
+  box.className = "answer" + (problems ? " problems" : "") + classes;
+  box.replaceChildren();
+  if (!problems) {
+    box.textContent = text;
+    return false;
+  }
+  for (const item of problems) {
+    const row = document.createElement("div");
+    row.className = "prob";
+    const code = document.createElement("code");
+    code.textContent = ((item && item.lines) || []).map(pretty).join("   ");
+    const result = document.createElement("span");
+    result.className = "result" + (item && item.display ? "" : " warn");
+    result.textContent = (item && item.display) || (item && item.issue) || "无法求解";
+    row.append(code, result);
+    box.appendChild(row);
+  }
+  return true;
+}
+
+// Camera hints (state.diag.advice) while nothing is on display, in flow under the preview.
+function renderAdvice(state) {
+  const box = $("advice");
+  const advice = Array.isArray(state.diag && state.diag.advice) ? state.diag.advice.filter((text) => typeof text === "string" && text) : [];
+  const show = !state.error && Boolean(advice.length) && (state.status === "none" || state.status === "reading");
+  box.hidden = !show;
+  if (!show) return;
+  const key = JSON.stringify(advice);
+  if (key === seen.advice) return;
+  seen.advice = key;
+  box.replaceChildren(...advice.map((text) => { const hint = document.createElement("div"); hint.textContent = text; return hint; }));
+}
+
+// The result of the last capture, frozen until it is cleared or captured again.
+function renderPin(frozen) {
+  $("pin").hidden = !frozen;
+  $("release").hidden = !frozen;
+  if (!frozen) return;
+  const key = JSON.stringify(frozen);
+  if (key === seen.pin) return;
+  seen.pin = key;
+  $("pin").classList.toggle("warn", !frozen.ok);
+  $("pin-meta").textContent = frozen.found
+    ? frozen.votes + "/" + frozen.frames + " 帧读数一致（" + Math.round(100 * frozen.support) + "%）" + (frozen.ok ? "" : "  · 请核对")
+    : "读到 " + frozen.frames + " 帧";
+  const lines = $("pin-lines");
+  lines.hidden = !frozen.found;
+  lineList(lines, frozen.lines || []);
+  const found = Boolean(frozen.found);
+  fillAnswer($("pin-answer"), found ? frozen : {}, found ? (written(frozen.display) || frozen.answer || "—") : frozen.message,
+    found ? (frozen.ok ? " ok" : "") : " bad");
+  $("pin-issue").textContent = found ? (frozen.message || "") : "";
+  $("pin-steps").replaceChildren(...(frozen.steps || []).map((text) => { const li = document.createElement("li"); li.textContent = text; return li; }));
+}
+
+// How to read the display: one frame at a time (the default), or, with the vote on (--steady),
+// what the last window agrees on. The capture button always reads a moment, then freezes.
+function renderHint(state) {
+  const seconds = ((state.capture_ms || 1500) / 1000).toFixed(1).replace(/\.0$/, "");
+  const key = JSON.stringify([Boolean(state.window_votes), state.window || 0, seconds]);
+  if (seen.hint === key) return;
+  seen.hint = key;
+  $("hint").textContent = state.window_votes
+    ? "实时结果是过去 " + state.window + " 秒各帧读数的投票，另一种读法要明显领先才会切换。「采集」读按下后 " + seconds + " 秒的画面，结果冻结（空格键）。"
+    : "每一帧直接识别、直接显示。「采集」读按下后 " + seconds + " 秒的画面，结果冻结（空格键）。";
+}
+
+function render(state) {
+  const name = state.error ? "error" : state.status;
+  const unsettled = Boolean(state.window_votes) && state.found && name === "reading";
+  setStatus(name, state.error ? "出错" : unsettled ? "读数不稳 " + Math.round(100 * (state.support || 0)) + "%" : "");
+  renderHint(state);
+  $("source").textContent = state.source || "—";
+  $("backend").textContent = state.backend || "—";
+  $("fps").textContent = (state.fps || 0).toFixed(1);
+  $("ms").textContent = Math.round(state.ms || 0);
+  $("frames").textContent = state.frames || 0;
+  if (state.window_votes) {
+    $("run").textContent = state.found ? (state.status === "stable" ? "已稳定显示 " + (state.held || 0) + " 秒" : "读数还不稳定") : "";
+  } else {
+    $("run").textContent = state.found ? (state.stable ? "连续 " + state.run + " 帧一致" : "第 " + state.run + " 帧，需 " + state.needed + " 帧一致") : "";
+  }
+  renderSupport(state);
+  renderLines(state.lines || []);
+  renderCandidates(state.candidates);
+  renderAdvice(state);
+  $("kind").textContent = state.found ? (KIND[state.kind] || "—") : "—";
+  const problems = problemList(state);
+  fillAnswer($("answer"), state, written(state.display) || "—", (state.display || problems) ? (state.status === "invalid" ? " bad" : " ok") : "");
+  $("issue").textContent = state.issue || "";
+  renderSteps($("steps"), state.steps || []);
+  renderPin(state.frozen);
+}
+
+async function poll() {
+  try {
+    const response = await fetch("/api/state", {cache: "no-store"});
+    if (!response.ok) throw new Error(response.status);
+    render(await response.json());
+  } catch (error) {
+    setStatus("error", "服务已断开或无法连接");
+  }
+}
+
+let capturing = false;
+async function capture() {
+  if (capturing) return;
+  capturing = true;
+  const button = $("capture");
+  button.disabled = true;
+  button.classList.add("ping");
+  button.textContent = "采集中…";
+  try {
+    const response = await fetch("/api/capture", {method: "POST"});
+    if (!response.ok) throw new Error(response.status);
+    await poll();
+  } catch (error) {
+    setStatus("error", "采集失败，服务可能已断开");
+  }
+  button.disabled = false;
+  button.classList.remove("ping");
+  button.textContent = "采集";
+  capturing = false;
+}
+
+async function release() {
+  try {
+    await fetch("/api/capture/clear", {method: "POST"});
+    await poll();
+  } catch (error) {
+    setStatus("error", "服务已断开或无法连接");
+  }
+}
+
+$("capture").addEventListener("click", capture);
+$("release").addEventListener("click", release);
+document.addEventListener("keydown", (event) => {
+  if (event.code === "Space" && !(event.target instanceof HTMLButtonElement)) {
+    event.preventDefault();
+    capture();
+  }
+});
+setStatus("waiting");
+poll();
+setInterval(poll, 250);
+</script>
+</body>
+</html>
